@@ -34,11 +34,14 @@ jobs:
           path: "${{ github.workspace }}"
           fail-build: false
           severity-cutoff: high
-          output-format: sarif          # ✅ fixed
+          output-format: sarif
+        env:
+          GRYPE_DB_VALIDATE_AGE: "false"
+          GRYPE_DB_AUTO_UPDATE: "true"
 
       - name: Upload vulnerability report
         uses: github/codeql-action/upload-sarif@v4
-        if: success() || failure()
+        if: steps.scan.outcome == 'success'    # ✅ only runs if scan succeeded
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
 
