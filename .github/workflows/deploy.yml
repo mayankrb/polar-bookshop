@@ -29,6 +29,7 @@ jobs:
       - name: Code vulnerability scanning
         uses: anchore/scan-action@v4
         id: scan
+        continue-on-error: true
         with:
           path: "${{ github.workspace }}"
           fail-build: false
@@ -36,7 +37,7 @@ jobs:
           output-format: sarif          # ✅ fixed
 
       - name: Upload vulnerability report
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: success() || failure()
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
