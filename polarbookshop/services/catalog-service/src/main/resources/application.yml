@@ -7,8 +7,23 @@ server:
       max: 200
       min-spare: 20
 spring:
+
   application:
     name: catalog-service
+  profiles:
+    default: dev,testdata
+  config:
+    import: "configserver:"
+
+  cloud:
+    config:
+      uri: http://localhost:8888  # where your Config Server is running
+      fail-fast: true             # fail at startup if Config Server unreachable
+      retry:
+        max-attempts: 6           # retry 6 times before giving up
+        initial-interval: 1000   # wait 1s before first retry
+        multiplier: 1.1           # increase wait slightly each retry
+        max-interval: 2000        # max 2s between retries
 
   datasource:
     url: jdbc:h2:mem:testdb
@@ -19,3 +34,10 @@ spring:
   h2:
     console:
       enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.mayank: DEBUG
+    sun.rmi: WARN
+    javax.management.remote.rmi: WARN
